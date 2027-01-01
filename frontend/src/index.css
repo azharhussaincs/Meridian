@@ -1,0 +1,295 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Design tokens. Every colour, size, radius, shadow and duration in the product comes from here.
+   Tailwind turns each one into utilities: --color-navy gives bg-navy, --spacing-control gives h-control, and so on. */
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --text-2xs: .6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: .78125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: .875rem;
+  --text-sm--line-height: 1.3125rem;
+  --text-base: .9375rem;
+  --text-base--line-height: 1.4375rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+  --text-display: 3.25rem;
+  --text-display--line-height: 1;
+  --tracking-tight: -.024em;
+  --tracking-tighter: -.038em;
+
+  --color-canvas: #f4f7fa;
+  --color-surface: #ffffff;
+  --color-sunken: #edf2f6;
+  --color-line: #e1e8ef;
+  --color-line-strong: #8696a8;
+  --color-ink: #13253a;
+  --color-muted: #526274;
+  --color-midnight: #061b28;
+  --color-navy: #123447;
+  --color-navy-soft: #1b4052;
+  --color-navy-line: #264860;
+  --color-on-navy: #c0d6df;
+  --color-teal: #0d7075;
+  --color-teal-dark: #00645f;
+  --color-teal-soft: #9ae1d7;
+  --color-teal-wash: #e0f6f2;
+  --color-cyan: #61e4d2;
+
+  /* Charts use the saturated colours. Text uses the higher contrast ink. */
+  --color-low: #14ad92;
+  --color-low-ink: #056b57;
+  --color-low-wash: #def7ef;
+  --color-moderate: #f6b442;
+  --color-moderate-ink: #8c5304;
+  --color-moderate-wash: #fff4da;
+  --color-high: #eb5864;
+  --color-high-ink: #bd263e;
+  --color-high-wash: #ffeaec;
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --shadow-panel: 0 1px 2px #122b4510, 0 3px 10px #223d5b03;
+  --shadow-float: 0 2px 6px #122b450d, 0 12px 34px -6px #122b4526;
+  --shadow-modal: 0 2px 6px #122b4514, 0 24px 60px -12px #122b4552;
+
+  --spacing-control: 2.625rem;
+  --spacing-control-sm: 2.125rem;
+  --spacing-topbar: 4.5rem;
+  --spacing-sidebar: 15.75rem;
+  --spacing-sidebar-min: 4.875rem;
+  --spacing-rail: 20rem;
+  --container-page: 110rem;
+
+  /* Motion */
+  --default-transition-duration: 130ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  --animate-fade: fade 130ms ease-out;
+  --animate-rise: rise 160ms cubic-bezier(0.2, 0, 0, 1);
+  --animate-drawer: drawer 200ms cubic-bezier(0.2, 0, 0, 1);
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes drawer {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html { scroll-padding-block-start: calc(var(--spacing-topbar) + 1rem); }
+  @media (width < 90rem) {
+    :root { --spacing-sidebar: 14.5rem; }
+  }
+  @media (width < 48rem) {
+    :root { --spacing-topbar: 4rem; }
+  }
+  @media (pointer: coarse) {
+    :root { --spacing-control: 2.75rem; --spacing-control-sm: 2.5rem; }
+    input, textarea, select { font-size: 1rem; }
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    letter-spacing: -.008em;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    /* Letters and digits that are easy to confuse (l, I, 1) get distinct shapes. */
+    font-feature-settings: "cv05", "cv08", "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="tab"],
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-teal-soft);
+  }
+}
+
+@layer components {
+  .page-title {
+    font-size: clamp(1.55rem, 1.1rem + .85vw, 1.875rem);
+    letter-spacing: -.038em;
+    font-weight: 670;
+    line-height: 1.22;
+  }
+  .page-gutters { padding-inline: clamp(1rem, 2.2vw, 2rem); }
+  .panel-surface {
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .select-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2352606d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .data-table :is(th, td) {
+    padding: 0.875rem 0.75rem;
+    text-align: left;
+    font-weight: 400;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .data-table :is(th, td):first-child {
+    padding-left: 1.25rem;
+  }
+  .data-table :is(th, td):last-child {
+    padding-right: 1.25rem;
+  }
+  .data-table thead th {
+    padding-block: .6875rem;
+    background: var(--color-canvas);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 570;
+    white-space: nowrap;
+  }
+  .data-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  .data-table tbody tr {
+    background: var(--color-surface);
+  }
+  .data-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .data-table tbody tr[data-active]:hover {
+    background: color-mix(in oklab, var(--color-teal-wash) 45%, var(--color-surface));
+  }
+  .data-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The row name stays visible while the rest scrolls sideways. */
+  .data-table.pin-first :is(thead, tbody) th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: inherit;
+  }
+  .data-table.pin-first thead th:first-child {
+    background: var(--color-canvas);
+  }
+  /* On narrow containers each row becomes a labelled block instead of a sideways scroll. */
+  @container table (width < 40rem) {
+    .data-table.stack {
+      display: block;
+    }
+    .data-table.stack thead {
+      display: none;
+    }
+    .data-table.stack tbody {
+      display: block;
+    }
+    .data-table.stack tbody tr {
+      position: relative;
+      display: block;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .data-table.stack tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .data-table.stack tbody :is(th, td) {
+      display: flex;
+      justify-content: space-between;
+      gap: .625rem;
+      padding: .325rem 0;
+      border: 0;
+      text-align: right;
+    }
+    .data-table.stack tbody th {
+      display: block;
+      padding-bottom: 0.375rem;
+      text-align: left;
+    }
+    .data-table.stack tbody td[data-label]::before {
+      content: attr(data-label);
+      flex: 0 0 auto;
+      max-width: 40%;
+      color: var(--color-muted);
+      text-align: left;
+    }
+    .data-table.stack tbody td[data-corner] {
+      position: absolute;
+      top: 0.625rem;
+      right: 0.5rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@container table (width >= 40rem) {
+  .queue .data-table tbody tr[data-active] > * {
+    padding-block: 1rem;
+  }
+  .queue .data-table tr > :last-child:not([colspan]) { width: 1%; }
+  .queue .data-table tr > :first-child { min-width: 11.875rem; }
+}
+.queue tr[hidden] { display: none !important; }
+
+@container table (40rem <= width < 55rem) {
+  .queue .data-table :is(td, th),
+  .registry .data-table :is(td, th) { padding-inline: .625rem; }
+  .registry .data-table [aria-hidden].overflow-hidden { display: none; }
+}
+@media (width < 40rem) {
+  .data-table.stack tbody td[data-label] { flex-wrap: wrap; }
+  .data-table.stack tbody :is(td, th) { overflow-wrap: anywhere; }
+}

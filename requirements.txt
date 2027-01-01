@@ -1,0 +1,54 @@
+# Python packages for the backend, at the exact versions this project was tested with. Needs Python 3.12.
+#
+#   python3.12 -m venv backend/.venv
+#   backend/.venv/bin/pip install -r requirements.txt
+#
+# ./start.sh installs the packages for you. backend/uv.lock also fixes every indirect package.
+# The web app's packages are in frontend/package.json.
+
+# PyTorch without graphics card support, which is a much smaller download
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Web API
+fastapi==0.170.8
+uvicorn[standard]==0.58.0
+pydantic[email]==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.37
+httpx==0.29.0
+
+# Database, job queue and cache
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.11
+alembic==1.20.1
+redis==8.2.1
+celery==5.7.0
+
+# Sign-in security
+pyjwt==2.15.1
+argon2-cffi==25.1.0
+
+# Risk model: training, explanation and tracking
+numpy==2.6.0
+pandas==3.1.2
+scikit-learn==1.10.0
+xgboost-cpu==3.5.0
+shap==0.54.1
+joblib==1.6.0
+mlflow-skinny==3.19.0
+
+# Record search and language models
+torch==2.16.0+cpu
+transformers==5.27.1
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+anthropic==2.25.0
+
+# Reading and writing PDF files
+pypdf==7.4.2
+reportlab==5.2.0
+
+# Tests and code checks
+pytest==9.2.0
+pytest-xdist==3.9.0
+ruff==0.17.8

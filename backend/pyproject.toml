@@ -1,0 +1,64 @@
+[project]
+name = "clinical-risk-backend"
+version = "1.0.0"
+description = "Clinical risk assessment decision-support API (research prototype)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic[email]>=2.9",
+  "pydantic-settings>=2.6",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.14",
+  "redis>=5.2",
+  "celery>=5.4",
+  "pyjwt>=2.10",
+  "argon2-cffi>=23.1",
+  "python-multipart>=0.0.18",
+  "httpx>=0.28",
+  "anthropic>=0.40",
+  "pypdf>=5.1",
+  "reportlab>=4.2",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "xgboost-cpu>=2.1",
+  "shap>=0.46",
+  "mlflow-skinny>=2.19",
+  "joblib>=1.4",
+  "faiss-cpu>=1.9",
+  "torch>=2.5",
+  "transformers>=4.46",
+  "sentence-transformers>=3.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501", "UP046", "UP047", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
